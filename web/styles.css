@@ -761,3 +761,11 @@ button, input, textarea, select {
   flex-direction: column;
   gap: 10px;
 }
+/* CHARTPULSE RED AI ROBOT WALLPAPER */
+#tab-analysis {
+  background:
+    linear-gradient(rgba(5,5,10,.82),rgba(5,5,10,.90)),
+    url('./chartpulse-robot.png') center top / cover no-repeat;
+  background-attachment: scroll;
+  border-radius: 18px;
+}
