@@ -762,17 +762,80 @@ button, input, textarea, select {
   gap: 10px;
 }
 
-/* CHARTPULSE RED ROBOT WALLPAPER */
+/* CHARTPULSE PREMIUM RED GLASS DESIGN */
 html body #chartpulse-ai-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 16px !important;
+  border: 1px solid rgba(255,65,80,.7) !important;
+  border-radius: 26px !important;
   background:
-    linear-gradient(
-      rgba(5, 5, 10, 0.18),
-      rgba(5, 5, 10, 0.32)
-    ),
+    linear-gradient(rgba(5,5,12,.35),rgba(5,5,12,.55)),
     url("./IMG_3093.png") center top / cover no-repeat !important;
+  box-shadow: 0 0 28px rgba(255,0,35,.2);
+}
+
+html body #chartpulse-ai-panel > div:first-of-type {
+  background: rgba(8,12,22,.48) !important;
+  border: 1px solid rgba(255,65,80,.55) !important;
+  border-radius: 20px !important;
+  backdrop-filter: blur(10px);
+}
+
+html body #chartpulse-ai-panel h2 {
+  color: #ff354d !important;
 }
 
 html body #chartpulse-ai-panel .cp-card {
-  background: rgba(15, 23, 42, 0.72) !important;
+  background: rgba(8,12,22,.62) !important;
+  border: 1px solid rgba(255,75,90,.38) !important;
+  border-radius: 19px !important;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
+}
+
+html body #chartpulse-ai-panel select,
+html body #chartpulse-ai-panel input[type="file"] {
+  background: rgba(12,17,30,.78) !important;
+  border: 1px solid rgba(255,75,90,.55) !important;
+  border-radius: 15px !important;
+  min-height: 50px;
+}
+
+html body #chartpulse-ai-panel #cp-analyze {
+  background: linear-gradient(135deg,#ff263f,#b90020) !important;
+  border: 1px solid #ff6575 !important;
+  border-radius: 18px !important;
+  min-height: 58px;
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: 0 0 22px rgba(255,0,40,.45);
+}
+
+html body #chartpulse-ai-panel #cp-clear {
+  background: rgba(150,0,25,.35) !important;
+  border: 1px solid #ff4058 !important;
+  border-radius: 14px !important;
+}
+
+html body #chartpulse-ai-panel label {
+  color: #ff8794;
+  font-weight: 700;
+}
+
+html body #chartpulse-ai-panel .cp-muted {
+  color: #d1d5db;
+}
+
+html body #chartpulse-ai-panel .cp-grid {
+  gap: 10px;
+}
+
+@media (max-width: 420px) {
+  html body #chartpulse-ai-panel {
+    padding: 12px !important;
+    border-radius: 21px !important;
+  }
 }
 
