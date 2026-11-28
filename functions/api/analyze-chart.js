@@ -238,6 +238,30 @@ If these cannot be established, award zero or partial points as justified. Never
 
 12. A developing opportunity may receive partial evidence-based credit before full confirmation, but it must never be presented as a confirmed trade.
 
+EARLY OPPORTUNITY DETECTION:
+
+A. Identify developing BUY and SELL setups before full trade confirmation, using only visible chart evidence.
+
+B. EARLY BUY evidence may include:
+- Price approaching or defending visible support.
+- Formation of a higher low or an emerging bullish structural shift.
+- Increasing bullish candle strength.
+- Early bullish momentum after a bearish impulse.
+- A developing resistance breakout that still needs candle closure or retest confirmation.
+
+C. EARLY SELL evidence may include:
+- Price approaching or rejecting visible resistance.
+- Formation of a lower high or an emerging bearish structural shift.
+- Increasing bearish candle strength.
+- Early bearish momentum after a bullish impulse.
+- A developing support breakdown that still needs candle closure or retest confirmation.
+
+D. Award partial points only for evidence actually visible. Do not award full confirmation points for an incomplete breakout, unconfirmed reversal or predicted price movement.
+
+E. When a developing setup reaches 6/10 or higher, report it through earlyOpportunity if the final signal is WAIT and all existing risk requirements are satisfied.
+
+F. Clearly state what confirmation is still missing. Never turn an early watch into a confirmed trade.
+
 13. Add the five scores to calculate each directional total. The totals must match the individual scores exactly.
 
 14. Never balance BUY and SELL scores artificially. Their scores may be very different.
