@@ -762,27 +762,17 @@ button, input, textarea, select {
   gap: 10px;
 }
 
-/* CHARTPULSE RED AI ROBOT WALLPAPER — BRIGHT VERSION */
-#tab-analysis {
-  position: relative;
-  isolation: isolate;
-  background: transparent !important;
-  border-radius: 18px;
-  overflow: hidden;
-}
-
-#tab-analysis::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+/* CHARTPULSE RED ROBOT WALLPAPER */
+html body #chartpulse-ai-panel {
   background:
     linear-gradient(
       rgba(5, 5, 10, 0.18),
       rgba(5, 5, 10, 0.32)
     ),
-    url("./IMG_3093.png") center top / cover no-repeat;
-  filter: brightness(1.25) saturate(1.15);
-  pointer-events: none;
+    url("./IMG_3093.png") center top / cover no-repeat !important;
+}
+
+html body #chartpulse-ai-panel .cp-card {
+  background: rgba(15, 23, 42, 0.72) !important;
 }
 
