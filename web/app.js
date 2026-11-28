@@ -430,25 +430,21 @@
 
   /* ======================== NAVIGATION ======================== */
   function switchTab(tab) {
-    state.activeTab = tab;
-    document.querySelectorAll('[data-tab]').forEach((btn) => {
-      const isActive = btn.getAttribute('data-tab') === tab;
-      btn.classList.toggle('active', isActive);
-      btn.setAttribute('aria-pressed', String(isActive));
-    });
-    document.getElementById('tab-analysis').hidden = tab !== 'analysis';
-    document.getElementById('tab-planner').hidden = tab !== 'planner';
-    document.getElementById('tab-journal').hidden = tab !== 'journal';
+  state.activeTab = 'analysis';
 
-    if (tab === 'analysis') {
-      drawPriceActionCanvas();
-    } else if (tab === 'planner') {
-      renderPlanner();
-    } else if (tab === 'journal') {
-      renderJournal();
-    }
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }
+  document.getElementById('tab-analysis').hidden = false;
+  document.getElementById('tab-planner').hidden = true;
+  document.getElementById('tab-journal').hidden = true;
+
+  document.querySelectorAll('[data-tab]').forEach((btn) => {
+    const active = btn.getAttribute('data-tab') === 'analysis';
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+
+  drawPriceActionCanvas();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
 
   document.querySelectorAll('[data-tab]').forEach((btn) => {
     btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
