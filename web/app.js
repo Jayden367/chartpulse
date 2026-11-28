@@ -438,6 +438,7 @@
 
   document.querySelectorAll('[data-tab]').forEach((btn) => {
     const active = btn.getAttribute('data-tab') === 'analysis';
+    btn.hidden = !active;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', String(active));
   });
@@ -446,10 +447,9 @@
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-  document.querySelectorAll('[data-tab]').forEach((btn) => {
-    btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
-  });
-
+document.querySelectorAll('[data-tab]').forEach((btn) => {
+  btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+});
   /* ======================== MODALS ======================== */
   const modalBackdrop = document.getElementById('modal-backdrop');
   const modalTitle = document.getElementById('modal-title');
