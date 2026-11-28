@@ -763,9 +763,23 @@ button, input, textarea, select {
 }
 /* CHARTPULSE RED AI ROBOT WALLPAPER */
 #tab-analysis {
-  background:
-    linear-gradient(rgba(5,5,10,.82),rgba(5,5,10,.90)),
-    url('./IMG_3093.png') center top / cover no-repeat;
-  background-attachment: scroll;
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
   border-radius: 18px;
+  overflow: hidden;
+}
+
+#tab-analysis::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      rgba(5, 5, 10, 0.55),
+      rgba(5, 5, 10, 0.72)
+    ),
+    url("./IMG_3093.png") center top / cover no-repeat;
+  pointer-events: none;
 }
