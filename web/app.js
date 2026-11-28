@@ -18,224 +18,7 @@
     return 'FX_STANDARD';
   }
 
-  function createPresets() {
-    return [
-      {
-        id: 'preset_xauusd_m15',
-        pair: 'XAUUSD',
-        timeframe: 'M15',
-        currentPrice: 3634.69,
-        marketStatus: 'CLOSED_ROLLOVER',
-        marketStatusLabel: 'Market Closed · Rollover',
-        marketStatusNote: 'Market closed during daily rollover window — spreads can widen sharply at reopen. Wait for spreads to normalize.',
-        trendBias: 'BULLISH',
-        signalSummary: 'BUY WATCH on 3631–3635 flip defense · SELL contingency on M15 close below 3630.',
-        priceDecimals: 2,
-        chartPatternPoints: [3618, 3605, 3612, 3633, 3601, 3624, 3636, 3613, 3642, 3674, 3689, 3671, 3659, 3647, 3639, 3632, 3634.69],
-        keyLevels: [
-          { id: 'xau_peak', title: 'Session Impulse High', low: 3686, high: 3689, role: 'Major Peak', type: 'SESSION_EXTREME', note: 'Full breakout peak and major liquidity target if bullish momentum resumes.' },
-          { id: 'xau_res_mid', title: 'Mid-Range Supply', low: 3658, high: 3662, role: 'Upper Target', type: 'RESISTANCE', note: 'Secondary upside magnet once 3647 clears cleanly.' },
-          { id: 'xau_res_near', title: 'Overhead Resistance', low: 3640, high: 3647, role: 'Structure Shift', type: 'RESISTANCE', note: 'Buyers must reclaim 3640–3647 to break the M15 lower-high sequence.' },
-          { id: 'xau_sup_flip', title: 'Resistance-Turned-Support', low: 3631, high: 3635, role: 'Active Flip Zone', type: 'SUPPORT', note: 'Price is resting here at 3634.69 with early lower wicks defending 3631–3633.' },
-          { id: 'xau_imb', title: 'Breakout Imbalance Fill', low: 3613, high: 3620, role: 'Lower Support', type: 'IMBALANCE', note: 'Origin of the big green breakout candle; thin structure above this pocket.' },
-          { id: 'xau_low', title: 'Session Range Low', low: 3598, high: 3602, role: 'Range Floor', type: 'SESSION_EXTREME', note: 'Earlier consolidation floor if full retracement completes.' }
-        ],
-        priceActionPhases: [
-          { title: 'Earlier Consolidation', rangeLabel: '~3600 – 3637', bias: 'NEUTRAL', summary: 'Sideways range with swing low near 3600 and resistance capping rallies around 3635–3637.' },
-          { title: 'Sharp Bullish Impulse', rangeLabel: '~3613 → 3689', bias: 'BULLISH', summary: 'Mid-session vertical breakout cleared range highs and drove Gold up to a 3689 peak.' },
-          { title: 'Steady Retracement', rangeLabel: '3689 → 3631', bias: 'BEARISH', summary: 'Lower highs and lower lows retraced ~70–75% of the breakout, resting right on old range highs.' }
-        ],
-        bullishScenario: {
-          id: 'xau_bull',
-          title: 'Bullish Bounce Signal',
-          bias: 'BULLISH',
-          triggerCondition: 'Hold 3631–3635 after reopen, wait for normal spreads, and confirm with a strong M15 bullish engulfing candle or higher low.',
-          entryPrice: 3635.00,
-          stopLossPrice: 3627.50,
-          takeProfitPrice: 3658.00,
-          invalidationNote: 'Invalidated on a clean M15 candle close below 3630.'
-        },
-        bearishScenario: {
-          id: 'xau_bear',
-          title: 'Bearish Continuation Signal',
-          bias: 'BEARISH',
-          triggerCondition: 'Clean M15 candle close below 3630 confirms sellers still control momentum from the 3689 sell-off.',
-          entryPrice: 3629.50,
-          stopLossPrice: 3637.50,
-          takeProfitPrice: 3614.00,
-          invalidationNote: 'Invalidated if price reclaims 3640–3647 overhead resistance.'
-        }
-      },
-      {
-        id: 'preset_eurusd_h1',
-        pair: 'EURUSD',
-        timeframe: 'H1',
-        currentPrice: 1.0842,
-        marketStatus: 'OPEN',
-        marketStatusLabel: 'Session Active · Normal Spreads',
-        marketStatusNote: 'London/NY overlap active — tight spreads and normal execution liquidity.',
-        trendBias: 'BULLISH',
-        signalSummary: 'BUY bias above 1.0820 London flip · SELL signal only if 1.0820 support breaks.',
-        priceDecimals: 4,
-        chartPatternPoints: [1.0812, 1.0802, 1.0818, 1.0796, 1.0788, 1.0824, 1.0848, 1.0856, 1.0838, 1.0842],
-        keyLevels: [
-          { id: 'eu_res', title: 'Weekly Supply Cap', low: 1.0875, high: 1.0890, role: 'Major Target', type: 'RESISTANCE', note: 'Prior swing high supply.' },
-          { id: 'eu_sup', title: 'London Breakout Flip', low: 1.0820, high: 1.0832, role: 'Key Support', type: 'SUPPORT', note: 'Retest zone for continuation longs.' },
-          { id: 'eu_low', title: 'Sweep Low', low: 1.0785, high: 1.0795, role: 'Invalidation', type: 'SESSION_EXTREME', note: 'Session liquidity sweep bottom.' }
-        ],
-        priceActionPhases: [
-          { title: 'Asian Range Accumulation', rangeLabel: '1.0795 – 1.0820', bias: 'NEUTRAL', summary: 'Tight overnight compression below 1.0820 before London open sweep.' },
-          { title: 'Liquidity Sweep & Reclaim', rangeLabel: '1.0788 → 1.0856', bias: 'BULLISH', summary: 'Quick stop-hunt below 1.0795 snapped back above 1.0825 on volume.' }
-        ],
-        bullishScenario: {
-          id: 'eu_bull',
-          title: 'Bullish Continuation Signal',
-          bias: 'BULLISH',
-          triggerCondition: 'Higher low on H1 pullback into 1.0825–1.0832 flip zone.',
-          entryPrice: 1.0830,
-          stopLossPrice: 1.0798,
-          takeProfitPrice: 1.0885,
-          invalidationNote: 'H1 close back inside Asian range below 1.0810.'
-        },
-        bearishScenario: {
-          id: 'eu_bear',
-          title: 'Failed Breakout Short Signal',
-          bias: 'BEARISH',
-          triggerCondition: 'Rejection wick at 1.0860 followed by close under 1.0820.',
-          entryPrice: 1.0818,
-          stopLossPrice: 1.0848,
-          takeProfitPrice: 1.0788,
-          invalidationNote: 'Clean H1 acceptance above 1.0855.'
-        }
-      },
-      {
-        id: 'preset_gbpusd_h4',
-        pair: 'GBPUSD',
-        timeframe: 'H4',
-        currentPrice: 1.2685,
-        marketStatus: 'OPEN',
-        marketStatusLabel: 'Session Active · Normal Spreads',
-        marketStatusNote: 'London session active — watch UK/US rate differential headlines around NY open.',
-        trendBias: 'BEARISH',
-        signalSummary: 'SELL WATCH under 1.2715 supply rejection · BUY recovery only on H4 reclaim above 1.2730.',
-        priceDecimals: 4,
-        chartPatternPoints: [1.2710, 1.2738, 1.2762, 1.2742, 1.2755, 1.2724, 1.2695, 1.2674, 1.2692, 1.2685],
-        keyLevels: [
-          { id: 'gu_res_high', title: 'Weekly Supply High', low: 1.2745, high: 1.2765, role: 'Invalidation', type: 'SESSION_EXTREME', note: 'Swing high cap protecting bearish structure.' },
-          { id: 'gu_res_flip', title: 'Broken Trendline Flip', low: 1.2705, high: 1.2720, role: 'Active Supply', type: 'RESISTANCE', note: 'Prior support turned resistance for short entries.' },
-          { id: 'gu_sup_target', title: 'H4 Demand Pocket', low: 1.2615, high: 1.2635, role: 'Downside Target', type: 'SUPPORT', note: 'Untapped demand cluster from prior impulse.' }
-        ],
-        priceActionPhases: [
-          { title: 'Distribution Ceiling', rangeLabel: '1.2720 – 1.2765', bias: 'BEARISH', summary: 'Repeated upper wicks at 1.2750–1.2765 signaled institutional supply absorption.' },
-          { title: 'Channel Breakdown', rangeLabel: '1.2740 → 1.2672', bias: 'BEARISH', summary: 'H4 bearish engulfing broke minor ascending trendline, retesting 1.2700 from below.' }
-        ],
-        bullishScenario: {
-          id: 'gu_bull',
-          title: 'Support Reclaim Long Signal',
-          bias: 'BULLISH',
-          triggerCondition: 'H4 close back above 1.2725 clearing the broken trendline zone.',
-          entryPrice: 1.2728,
-          stopLossPrice: 1.2688,
-          takeProfitPrice: 1.2795,
-          invalidationNote: 'Failure to hold 1.2700 on retest.'
-        },
-        bearishScenario: {
-          id: 'gu_bear',
-          title: 'Supply Retest Short Signal',
-          bias: 'BEARISH',
-          triggerCondition: 'Bearish pin bar or engulfing rejection inside 1.2705–1.2720.',
-          entryPrice: 1.2708,
-          stopLossPrice: 1.2748,
-          takeProfitPrice: 1.2625,
-          invalidationNote: 'Invalidated on H4 candle close above 1.2745.'
-        }
-      },
-      {
-        id: 'preset_usdjpy_h1',
-        pair: 'USDJPY',
-        timeframe: 'H1',
-        currentPrice: 152.45,
-        marketStatus: 'OPEN',
-        marketStatusLabel: 'Session Active · Normal Spreads',
-        marketStatusNote: 'Tokyo/London crossover liquidity — monitor US10Y yield correlation.',
-        trendBias: 'BULLISH',
-        signalSummary: 'BUY continuation above 152.00 round-number support · SELL reversal below 151.75.',
-        priceDecimals: 2,
-        chartPatternPoints: [151.35, 151.70, 151.55, 151.95, 151.82, 152.25, 152.68, 152.52, 152.38, 152.45],
-        keyLevels: [
-          { id: 'uj_res', title: 'Prior Swing High', low: 153.20, high: 153.45, role: 'Target Zone', type: 'RESISTANCE', note: 'Major upside liquidity pool.' },
-          { id: 'uj_sup', title: '152.00 Flip Zone', low: 151.95, high: 152.15, role: 'Key Support', type: 'SUPPORT', note: 'Psychological round number acting as demand.' },
-          { id: 'uj_imb', title: 'Tokyo Open Imbalance', low: 151.40, high: 151.65, role: 'Lower Support', type: 'IMBALANCE', note: 'Origin of breakout leg.' }
-        ],
-        priceActionPhases: [
-          { title: 'Higher-Low Base', rangeLabel: '151.30 – 152.10', bias: 'NEUTRAL', summary: 'Clean ascending base forming higher lows into 152.00 psychological resistance.' },
-          { title: '152.00 Breakout Hold', rangeLabel: '152.00 → 152.68', bias: 'BULLISH', summary: 'Impulse break above 152.00 followed by controlled flag pullback to 152.45.' }
-        ],
-        bullishScenario: {
-          id: 'uj_bull',
-          title: 'Flag Continuation Long Signal',
-          bias: 'BULLISH',
-          triggerCondition: 'Hold 152.10–152.25 on H1 pullback with bullish momentum candle.',
-          entryPrice: 152.20,
-          stopLossPrice: 151.75,
-          takeProfitPrice: 153.30,
-          invalidationNote: 'H1 close back under 151.90.'
-        },
-        bearishScenario: {
-          id: 'uj_bear',
-          title: 'False Break Reversal Short Signal',
-          bias: 'BEARISH',
-          triggerCondition: 'Decisive H1 breakdown below 151.90 invalidating the 152.00 breakout.',
-          entryPrice: 151.85,
-          stopLossPrice: 152.30,
-          takeProfitPrice: 151.10,
-          invalidationNote: 'Reclaim above 152.35.'
-        }
-      },
-      {
-        id: 'preset_btcusd_m30',
-        pair: 'BTCUSD',
-        timeframe: 'M30',
-        currentPrice: 94280,
-        marketStatus: 'OPEN',
-        marketStatusLabel: 'Session Active · Normal Spreads',
-        marketStatusNote: '24/7 crypto spot & perp market active — monitor funding and NY session volatility.',
-        trendBias: 'BULLISH',
-        signalSummary: 'BUY retest at 93,900–94,150 · SELL deviation sweep below 93,900.',
-        priceDecimals: 0,
-        chartPatternPoints: [92700, 93400, 92450, 93600, 94050, 93250, 94120, 94850, 94360, 94280],
-        keyLevels: [
-          { id: 'btc_res', title: 'Psychological Supply', low: 95400, high: 95800, role: 'Target Zone', type: 'RESISTANCE', note: 'Round-number resistance cluster.' },
-          { id: 'btc_sup', title: 'Breakout Retest', low: 93900, high: 94150, role: 'Support Flip', type: 'SUPPORT', note: 'Prior range ceiling now acting as support.' },
-          { id: 'btc_imb', title: 'Mid-Range Pocket', low: 92800, high: 93200, role: 'Imbalance', type: 'IMBALANCE', note: 'Unfilled M30 impulse pocket.' }
-        ],
-        priceActionPhases: [
-          { title: 'Range Compression', rangeLabel: '92,400 – 94,100', bias: 'NEUTRAL', summary: 'Multi-hour coiled structure building liquidity above 94,100.' },
-          { title: 'Range High Breakout', rangeLabel: '94,100 → 94,850', bias: 'BULLISH', summary: 'Impulse push testing upper resistance with shallow pullback to 94,280.' }
-        ],
-        bullishScenario: {
-          id: 'btc_bull',
-          title: 'Breakout Retest Long Signal',
-          bias: 'BULLISH',
-          triggerCondition: 'Hold 93,900–94,150 on M30 close with rising volume.',
-          entryPrice: 94150,
-          stopLossPrice: 93550,
-          takeProfitPrice: 95550,
-          invalidationNote: 'M30 close back below 93,800.'
-        },
-        bearishScenario: {
-          id: 'btc_bear',
-          title: 'Deviation Sweep Short Signal',
-          bias: 'BEARISH',
-          triggerCondition: 'Failure back below 93,900 sweeps toward 93,000 imbalance.',
-          entryPrice: 93850,
-          stopLossPrice: 94450,
-          takeProfitPrice: 92850,
-          invalidationNote: 'Reclaim above 94,500.'
-        }
-      }
-    ];
-  }
+  
 
   function loadInitialJournal() {
     try {
@@ -294,18 +77,12 @@
     }
   }
 
-  const presets = createPresets();
+  
 
   const state = {
     activeTab: 'analysis',
-    currentAnalysis: structuredClone(presets[0]),
-    messages: [
-      {
-        id: 'init_1',
-        isUser: false,
-        text: '[Sample Preview] Loaded XAUUSD M15 (3634.69 · Market Closed). Price is resting on the 3631–3635 resistance-turned-support flip after a 70–75% retracement from 3689. Tap a scenario below or ask a follow-up question.'
-      }
-    ],
+    currentAnalysis: null,
+messages: [],
     planner: {
       pair: 'XAUUSD',
       timeframe: 'M15',
@@ -607,10 +384,8 @@ document.querySelectorAll('[data-tab]').forEach((btn) => {
         `;
       }).join('')}
 
-      <div>
-        <h2 class="section-title">Trade Desk Q&amp;A</h2>
-        <p class="section-sub">Ask about entries, stop placement, or spread conditions</p>
-      </div>
+      
+        
 
       <div class="card stack-sm">
         <div class="hscroll-row">
@@ -656,21 +431,10 @@ document.querySelectorAll('[data-tab]').forEach((btn) => {
       });
     });
 
-    root.querySelectorAll('[data-quick-q]').forEach((btn) => {
-      btn.addEventListener('click', () => askFollowUp(btn.getAttribute('data-quick-q')));
-    });
+    
 
-    const qInput = root.querySelector('#analyst-q-input');
-    root.querySelector('#btn-ask-analyst').addEventListener('click', () => {
-      const val = qInput.value.trim();
-      if (val) askFollowUp(val);
-    });
-    qInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        const val = qInput.value.trim();
-        if (val) askFollowUp(val);
-      }
-    });
+    
+    
 
     drawPriceActionCanvas();
   }
