@@ -200,7 +200,55 @@
 })();
 </script>
 
+<!-- CHARTPULSE NOTIFICATIONS -->
+<div id="chartpulse-notifications">
+  <button id="enable-notifications" type="button">
+    🔔 ENABLE NOTIFICATIONS
+  </button>
+  <p id="notification-status">
+    Enable alerts for new ChartPulse trading signals.
+  </p>
+</div>
 
+<style>
+#chartpulse-notifications {
+  text-align: center;
+  padding: 15px;
+}
+
+#enable-notifications {
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#notification-status {
+  color: #aaa;
+  font-size: 13px;
+}
+</style>
+
+<script>
+document.getElementById("enable-notifications")
+  .addEventListener("click", async function () {
+    const status = document.getElementById("notification-status");
+
+    if (!("Notification" in window)) {
+      status.textContent = "Notifications are not supported here.";
+      return;
+    }
+
+    const permission = await Notification.requestPermission();
+
+    status.textContent = permission === "granted"
+      ? "Notifications enabled! Preparing your signal alerts."
+      : "Notifications were not enabled. Please check your iPhone settings.";
+  });
+</script>
 <script src="./app.js"></script>
 <script src="./ai-analysis.js"></script>
 </body>
