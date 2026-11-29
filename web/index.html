@@ -143,27 +143,40 @@
 
 </style>
 
+
 <script>
 (function () {
   const button = document.getElementById("robot-speak-btn");
 
-  if (!button || !("speechSynthesis" in window)) return;
+  if (!("speechSynthesis" in window)) return;
 
-  button.addEventListener("click", function () {
+  function speakGreeting() {
+    if (window.speechSynthesis.speaking) return;
+
     window.speechSynthesis.cancel();
 
     const speech = new SpeechSynthesisUtterance(
       "Welcome to Jayden Shakers AI Bot!"
     );
 
+    speech.lang = "en-US";
     speech.rate = 0.85;
     speech.pitch = 0.55;
     speech.volume = 1;
 
     window.speechSynthesis.speak(speech);
+  }
+
+  if (button) {
+    button.addEventListener("click", speakGreeting);
+  }
+
+  window.addEventListener("load", function () {
+    setTimeout(speakGreeting, 1000);
   });
 })();
 </script>
+
 
 <script src="./app.js"></script>
 <script src="./ai-analysis.js"></script>
