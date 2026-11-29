@@ -34,6 +34,11 @@
     <span class="nav-icon" aria-hidden="true">📊</span>
     <span>Analysis</span>
   </button>
+
+  <button type="button" class="top-nav-btn" data-tab="news" aria-pressed="false">
+    <span class="nav-icon" aria-hidden="true">📰</span>
+    <span>News Intelligence</span>
+  </button>
 </nav>
     </header>
 <!-- LARGE RED FEMALE ROBOT -->
@@ -46,6 +51,11 @@
     <span class="nav-icon" aria-hidden="true">📊</span>
     <span>Analysis</span>
   </button>
+
+  <button type="button" class="rail-btn" data-tab="news">
+    <span class="nav-icon" aria-hidden="true">📰</span>
+    <span>News Intelligence</span>
+  </button>
 </aside>
 
       <main class="main-content">
@@ -53,7 +63,13 @@
         <section id="tab-analysis" class="tab-panel active" aria-label="Analysis">
           <div id="analysis-root" class="stack-lg"></div>
         </section>
-
+<!-- NEWS INTELLIGENCE TAB -->
+<section id="tab-news" class="tab-panel" aria-label="News Intelligence" hidden>
+  <div id="news-intelligence-root">
+    <h2>NEWS INTELLIGENCE</h2>
+    <p>Loading economic news intelligence...</p>
+  </div>
+</section>
         <!-- PLANNER TAB -->
         <section id="tab-planner" class="tab-panel" aria-label="Planner" hidden>
           <div id="planner-root" class="stack-md"></div>
@@ -71,8 +87,12 @@
     <span class="nav-icon" aria-hidden="true">📊</span>
     <span>Analysis</span>
   </button>
-</nav>  
-  </div>
+
+  <button type="button" class="bottom-nav-btn" data-tab="news">
+    <span class="nav-icon" aria-hidden="true">📰</span>
+    <span>News</span>
+  </button>
+</nav>
 
   <!-- Hidden file input for chart screenshot upload -->
   <input id="screenshot-file-input" type="file" accept="image/*" hidden />
@@ -269,6 +289,8 @@ if ("serviceWorker" in navigator) {
 <!-- CHARTPULSE APP SCRIPTS -->
 <script src="./app.js"></script>
 <script src="./ai-analysis.js"></script>
+<script src="./news-intelligence.js"></script>
+
 </body>
 </html>
 
