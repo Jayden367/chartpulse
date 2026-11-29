@@ -85,7 +85,68 @@
     </div>
   </div>
 
-  <script src="./app.js"></script>
+ 
+<!-- CHARTPULSE AI ROBOT WELCOME -->
+<div id="chartpulse-robot-welcome">
+  <img
+    src="./chartpulse-robot-animation.gif"
+    alt="ChartPulse AI Robot"
+    id="chartpulse-robot-gif"
+  />
+  <p>CHARTPULSE AI</p>
+  <p id="chartpulse-robot-message">
+    Welcome to Jayden Shakers AI Bot!
+  </p>
+</div>
+
+<style>
+#chartpulse-robot-welcome {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  z-index: 5;
+}
+
+#chartpulse-robot-gif {
+  width: 190px;
+  max-width: 70%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 15px #dc2626);
+}
+
+#chartpulse-robot-welcome p {
+  color: #ef4444;
+  font-weight: bold;
+  margin: 6px;
+}
+</style>
+
+<script>
+(function () {
+  const robotMessage =
+    "Welcome to Jayden Shakers AI Bot!";
+
+  if ("speechSynthesis" in window) {
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        const speech = new SpeechSynthesisUtterance(robotMessage);
+        speech.rate = 0.9;
+        speech.pitch = 0.65;
+        speech.volume = 1;
+        window.speechSynthesis.speak(speech);
+      }, 1200);
+    }, { once: true });
+  }
+})();
+</script>
+
+<script src="./app.js"></script>
 <script src="./ai-analysis.js"></script>
 </body>
 </html>
+
