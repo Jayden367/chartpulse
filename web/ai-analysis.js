@@ -44,29 +44,29 @@
 
 <p>Upload a trading chart for AI analysis.</p>
 
-    <label>Market</label>
-    <select id="cp-symbol">
-      <option>XAUUSD</option><option>EURUSD</option>
-      <option>GBPUSD</option><option>USDJPY</option>
-      <option>BTCUSD</option>
-    </select>
+   <label>📊 Market</label>
+<select id="cp-symbol">
+  <option>XAUUSD</option><option>EURUSD</option>
+  <option>GBPUSD</option><option>USDJPY</option>
+  <option>BTCUSD</option>
+</select>
 
-    <label>Timeframe</label>
-    <select id="cp-timeframe">
-      <option>M5</option><option selected>M15</option>
-      <option>M30</option><option>H1</option>
-      <option>H4</option><option>D1</option>
-    </select>
+<label>⏱ Timeframe</label>
+<select id="cp-timeframe">
+  <option>M5</option><option selected>M15</option>
+  <option>M30</option><option>H1</option>
+  <option>H4</option><option>D1</option>
+</select>
 
-    <label>Chart screenshot</label>
-    <input id="cp-image" type="file"
-      accept="image/png,image/jpeg,image/webp">
+<label>🖼️ Chart screenshot</label>
+<input id="cp-image" type="file"
+  accept="image/png,image/jpeg,image/webp">
 
-    <img id="cp-preview" alt="Chart preview" hidden>
+<img id="cp-preview" alt="Chart preview" hidden>
 
-    <button id="cp-analyze" type="button">
-      Analyze chart with AI
-    </button>
+<button id="cp-analyze" type="button">
+  ✦ ANALYZE CHART WITH AI
+</button>
 
     <p id="cp-status" role="status">Ready for analysis.</p>
     <div id="cp-result"></div>
