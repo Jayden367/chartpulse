@@ -128,20 +128,23 @@
 
 <script>
 (function () {
-  const robotMessage =
-    "Welcome to Jayden Shakers AI Bot!";
+  const button = document.getElementById("robot-speak-btn");
 
-  if ("speechSynthesis" in window) {
-    window.addEventListener("load", function () {
-      setTimeout(function () {
-        const speech = new SpeechSynthesisUtterance(robotMessage);
-        speech.rate = 0.9;
-        speech.pitch = 0.65;
-        speech.volume = 1;
-        window.speechSynthesis.speak(speech);
-      }, 1200);
-    }, { once: true });
-  }
+  if (!button || !("speechSynthesis" in window)) return;
+
+  button.addEventListener("click", function () {
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(
+      "Welcome to Jayden Shakers AI Bot!"
+    );
+
+    speech.rate = 0.85;
+    speech.pitch = 0.55;
+    speech.volume = 1;
+
+    window.speechSynthesis.speak(speech);
+  });
 })();
 </script>
 
