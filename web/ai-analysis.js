@@ -5,33 +5,98 @@
 
   panel.innerHTML = `
     <style>
-      #chartpulse-ai-panel {
-        margin:20px 0;padding:20px;border:1px solid #303b50;
-        border-radius:18px;background:#111827;color:#f8fafc;
-        font-family:Arial,sans-serif;
-      }
-      #chartpulse-ai-panel h2 {margin-top:0}
-      #chartpulse-ai-panel label {display:block;margin:12px 0 6px}
-      #chartpulse-ai-panel select,
-      #chartpulse-ai-panel button {
-        padding:12px;border-radius:9px;border:1px solid #475569;
-        background:#1e293b;color:white;width:100%;
-      }
-      #chartpulse-ai-panel button {cursor:pointer;margin-top:14px}
-      #chartpulse-ai-panel button:disabled {opacity:.5}
-      .cp-card {background:#1e293b;border:1px solid #334155;
-        border-radius:12px;padding:14px;margin-top:12px}
-      .cp-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px}
-      .cp-value {font-size:20px;font-weight:bold;margin-top:7px}
-      .cp-muted {color:#94a3b8;font-size:12px}
-      .cp-signal {font-size:25px;font-weight:bold}
-      .cp-buy {color:#4ade80}
-      .cp-sell {color:#fb7185}
-      .cp-wait {color:#fbbf24}
-      .cp-history-item {padding:10px;border-bottom:1px solid #334155}
-      #cp-result {margin-top:15px}
-      #cp-preview {max-width:100%;border-radius:10px;margin-top:12px}
-    </style>
+#chartpulse-ai-panel {
+  margin:20px 0;
+  padding:20px;
+  border:1px solid #303b50;
+  border-radius:18px;
+  background:#111827;
+  color:#f8fafc;
+  font-family:Arial,sans-serif;
+}
+
+#chartpulse-ai-panel h2 {margin-top:0}
+
+#chartpulse-ai-panel label {
+  display:block;
+  margin:12px 0 6px;
+}
+
+#chartpulse-ai-panel select,
+#chartpulse-ai-panel button {
+  padding:12px;
+  border-radius:9px;
+  border:1px solid #475569;
+  background:#1e293b;
+  color:white;
+  width:100%;
+  box-sizing:border-box;
+}
+
+#chartpulse-ai-panel button {cursor:pointer;margin-top:14px}
+#chartpulse-ai-panel button:disabled {opacity:.5}
+
+.cp-card {
+  background:#1e293b;
+  border:1px solid #334155;
+  border-radius:12px;
+  padding:14px;
+  margin-top:12px;
+}
+
+.cp-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.cp-control-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:18px 0;
+}
+
+.cp-control,
+.cp-upload {min-width:0}
+
+.cp-control label,
+.cp-upload label {
+  display:block;
+  margin-bottom:9px;
+  color:#ff7182;
+  font-weight:800;
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+.cp-control select {
+  min-height:50px;
+}
+
+.cp-upload {
+  margin:16px 0;
+}
+
+.cp-upload input {
+  width:100%;
+  min-height:50px;
+}
+
+.cp-value {font-size:20px;font-weight:bold;margin-top:7px}
+.cp-muted {color:#94a3b8;font-size:12px}
+.cp-signal {font-size:25px;font-weight:bold}
+.cp-buy {color:#4ade80}
+.cp-sell {color:#fb7185}
+.cp-wait {color:#fbbf24}
+.cp-history-item {padding:10px;border-bottom:1px solid #334155}
+#cp-result {margin-top:15px}
+#cp-preview {max-width:100%;border-radius:10px;margin-top:12px}
+
+@media (max-width:360px) {
+  .cp-control-grid {gap:8px}
+}
+</style>
 
     <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding:14px;background:#0b1425;border:1px solid #2563eb;border-radius:15px;">
   <img src="/IMG_3077.png" alt="ChartPulse AI Robot"
@@ -44,23 +109,36 @@
 
 <p>Upload a trading chart for AI analysis.</p>
 
-   <label>📊 Market</label>
-<select id="cp-symbol">
-  <option>XAUUSD</option><option>EURUSD</option>
-  <option>GBPUSD</option><option>USDJPY</option>
-  <option>BTCUSD</option>
-</select>
+   <div class="cp-control-grid">
+  <div class="cp-control">
+    <label for="cp-symbol">📊 MARKET</label>
+    <select id="cp-symbol">
+      <option>XAUUSD</option>
+      <option>EURUSD</option>
+      <option>GBPUSD</option>
+      <option>USDJPY</option>
+      <option>BTCUSD</option>
+    </select>
+  </div>
 
-<label>⏱ Timeframe</label>
-<select id="cp-timeframe">
-  <option>M5</option><option selected>M15</option>
-  <option>M30</option><option>H1</option>
-  <option>H4</option><option>D1</option>
-</select>
+  <div class="cp-control">
+    <label for="cp-timeframe">⏱ TIMEFRAME</label>
+    <select id="cp-timeframe">
+      <option>M5</option>
+      <option selected>M15</option>
+      <option>M30</option>
+      <option>H1</option>
+      <option>H4</option>
+      <option>D1</option>
+    </select>
+  </div>
+</div>
 
-<label>🖼️ Chart screenshot</label>
-<input id="cp-image" type="file"
-  accept="image/png,image/jpeg,image/webp">
+<div class="cp-upload">
+  <label for="cp-image">🖼 CHART SCREENSHOT</label>
+  <input id="cp-image" type="file"
+    accept="image/png,image/jpeg,image/webp">
+</div>
 
 <img id="cp-preview" alt="Chart preview" hidden>
 
