@@ -206,23 +206,37 @@ messages: [],
   }
 
   /* ======================== NAVIGATION ======================== */
-  function switchTab(tab) {
-  state.activeTab = 'analysis';
+ 
+function switchTab(tab) {
+  const nextTab = tab === 'news' ? 'news' : 'analysis';
 
-  document.getElementById('tab-analysis').hidden = false;
+  state.activeTab = nextTab;
+
+  document.getElementById('tab-analysis').hidden = nextTab !== 'analysis';
+  document.getElementById('tab-news').hidden = nextTab !== 'news';
   document.getElementById('tab-planner').hidden = true;
   document.getElementById('tab-journal').hidden = true;
 
   document.querySelectorAll('[data-tab]').forEach((btn) => {
-    const active = btn.getAttribute('data-tab') === 'analysis';
-    btn.hidden = !active;
+    const buttonTab = btn.getAttribute('data-tab');
+    const active = buttonTab === nextTab;
+
+    btn.hidden = buttonTab !== 'analysis' && buttonTab !== 'news';
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', String(active));
   });
 
-  drawPriceActionCanvas();
+  if (nextTab === 'analysis') {
+    drawPriceActionCanvas();
+  }
+
+  if (nextTab === 'news') {
+    window.ChartPulseNews?.refresh();
+  }
+
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
+
 
 document.querySelectorAll('[data-tab]').forEach((btn) => {
   btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
