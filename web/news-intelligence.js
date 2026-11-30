@@ -13,6 +13,8 @@
   let refreshTimer = null;
   let countdownTimer = null;
   let loading = false;
+let lastAnalyzedSignature = '';
+let analysisInProgress = false;
 
   const escapeHTML = (value) =>
     String(value ?? '—').replace(/[&<>"']/g, (char) => ({
@@ -150,9 +152,13 @@
         <div class="news-status">Loading economic calendar…</div>
       </div>
 
-      <div class="news-status">
-     <div class="news-status">
+      
+    <div class="news-status">
   <strong>AI GOLD DIRECTION</strong>
+
+  <div id="news-next-event" class="news-bias">
+    Finding next high-impact USD event...
+  </div>
 
   <div id="ai-gold-direction" class="news-bias">
     Waiting for economic calendar data...
@@ -165,7 +171,7 @@
   >
     ✨ Analyse Gold Direction
   </button>
-</div>   
+</div>
 
       <div class="news-meta">
         Calendar source: ShowMyTrades public economic calendar.
@@ -220,14 +226,43 @@ document.getElementById('ai-gold-analyze-button')
       `;
     }).join('');
   }
-async function analyzeNews() {
+
+async function analyzeNews(automatic = false) {
   const output = document.getElementById('ai-gold-direction');
   const button = document.getElementById('ai-gold-analyze-button');
 
-  if (!output || !button) return;
+  if (!output || !button || analysisInProgress) return;
 
+  const releasedEvents = events.filter(event =>
+    event.actual != null &&
+    String(event.actual).trim() !== '' &&
+    String(event.actual).toLowerCase() !== 'pending' &&
+    event.forecast != null &&
+    String(event.forecast).trim() !== '' &&
+    String(event.forecast).toLowerCase() !== 'pending' &&
+    String(event.forecast).toLowerCase() !== 'not available'
+  );
+
+  const signature = JSON.stringify(
+    releasedEvents.map(event => ({
+      title: event.title,
+      actual: event.actual,
+      forecast: event.forecast,
+      previous: event.previous
+    }))
+  );
+
+  if (automatic && (!releasedEvents.length || signature === lastAnalyzedSignature)) {
+    return;
+  }
+
+  analysisInProgress = true;
   button.disabled = true;
-  button.textContent = 'Analysing economic news...';
+
+  if (!automatic) {
+    button.textContent = 'Analysing economic news...';
+  }
+
   output.textContent = 'ChartPulse AI is checking released USD news against forecasts...';
 
   try {
@@ -283,13 +318,19 @@ async function analyzeNews() {
       </div>
     `;
 
+    if (releasedEvents.length) {
+      lastAnalyzedSignature = signature;
+    }
+
   } catch (error) {
     output.textContent = 'AI analysis unavailable: ' + error.message;
   } finally {
+    analysisInProgress = false;
     button.disabled = false;
     button.textContent = '✨ Analyse Gold Direction';
   }
 }
+
   async function refresh() {
     if (loading) return;
     loading = true;
@@ -325,7 +366,8 @@ async function analyzeNews() {
       );
 
       renderEvents();
-
+renderNextEvent();
+analyzeNews(true);
       const updated = document.getElementById('news-last-updated');
       if (updated) {
         updated.textContent = `Last updated: ${new Date().toLocaleTimeString('en-KE', {
@@ -345,15 +387,41 @@ async function analyzeNews() {
       loading = false;
     }
   }
+  function renderNextEvent() {
+    const output = document.getElementById('news-next-event');
+    if (!output) return;
 
-  function updateCountdowns() {
-    document.querySelectorAll('#news-events [data-countdown]').forEach((element) => {
-      const timestamp = Number(element.getAttribute('data-countdown'));
-      if (Number.isFinite(timestamp)) {
-        element.textContent = countdown(timestamp);
-      }
-    });
+    const now = Math.floor(Date.now() / 1000);
+
+    const nextEvent = events
+      .filter(event =>
+        String(event.impact).toLowerCase() === 'high' &&
+        Number(event.ts) > now
+      )
+      .sort((a, b) => Number(a.ts) - Number(b.ts))[0];
+
+    if (!nextEvent) {
+      output.textContent = 'No upcoming high-impact USD event found in the calendar.';
+      return;
+    }
+
+    output.innerHTML = `
+      <strong>NEXT HIGH-IMPACT USD EVENT</strong><br>
+      ${escapeHTML(nextEvent.title)}<br>
+      Kenya time: ${escapeHTML(kenyaDate(Number(nextEvent.ts)))}<br>
+      Countdown: ${escapeHTML(countdown(Number(nextEvent.ts)))}
+    `;
   }
+  function updateCountdowns() {
+  document.querySelectorAll('#news-events [data-countdown]').forEach((element) => {
+    const timestamp = Number(element.getAttribute('data-countdown'));
+    if (Number.isFinite(timestamp)) {
+      element.textContent = countdown(timestamp);
+    }
+  });
+
+  renderNextEvent();
+}
 
   function start() {
     if (!refreshTimer) {
