@@ -5,11 +5,10 @@
   const root = document.getElementById('news-intelligence-root');
   if (!root) return;
 
-
-const ANALYSIS_API_URL = '/api/analyze-news';
-const PRE_NEWS_API_URL = '/api/pre-news-signal';
-const TIME_ZONE = 'Africa/Nairobi';
-
+  const API_URL = '/api/news-calendar';
+  const ANALYSIS_API_URL = '/api/analyze-news';
+  const PRE_NEWS_API_URL = '/api/pre-news-signal';
+  const TIME_ZONE = 'Africa/Nairobi';
 let events = [];
 let refreshTimer = null;
 let countdownTimer = null;
