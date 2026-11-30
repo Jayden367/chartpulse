@@ -604,28 +604,7 @@ if (
   }
 }
 
-  const validEarly =
-    matchingScore !== null &&
-    typeof early.score === "number" &&
-    Number.isInteger(early.score) &&
-    early.score >= 6 &&
-    early.score <= 10 &&
-    early.score === matchingScore &&
-    buyScore !== sellScore &&
-    typeof early.priceZone === "string" &&
-    early.priceZone.trim().length > 0 &&
-    typeof early.confirmationNeeded === "string" &&
-    early.confirmationNeeded.trim().length > 0;
-
-  if (validEarly) {
-    earlyOpportunity = {
-      direction: early.direction,
-      score: early.score,
-      priceZone: early.priceZone.trim(),
-      confirmationNeeded: early.confirmationNeeded.trim()
-    };
-  }
-}
+  
 
    
 const validTargets =
