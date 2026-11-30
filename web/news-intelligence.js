@@ -182,7 +182,7 @@ let analysisInProgress = false;
   .addEventListener('click', refresh);
 
 document.getElementById('ai-gold-analyze-button')
-  .addEventListener('click', analyzeNews);
+  .addEventListener('click', () => analyzeNews(false));
 
     renderEvents();
   }
