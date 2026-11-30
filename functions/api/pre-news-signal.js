@@ -20,7 +20,7 @@ export async function onRequestPost({ request, env }) {
     const clean = (value, max = 120) =>
       String(value ?? "").trim().slice(0, max);
 
-    const now = Math.floor(Date.now() / 1000);
+        const now = Math.floor(Date.now() / 1000);
 
     const upcomingEvents = body.events
       .slice(0, 50)
@@ -41,7 +41,7 @@ export async function onRequestPost({ request, env }) {
           .includes(event.forecast.toLowerCase())
       )
       .sort((a, b) => a.ts - b.ts)
-      .slice(0, 8);
+      .slice(0, 1);
 
     if (!upcomingEvents.length) {
       return reply({
@@ -49,20 +49,23 @@ export async function onRequestPost({ request, env }) {
       }, 422);
     }
 
-    const prompt = `
+   
+const prompt = `
 You are ChartPulse PRE-NEWS AI, specializing exclusively in
 predicting the possible direction of XAUUSD before high-impact
 US economic news releases.
 
-UPCOMING EVENTS:
-${JSON.stringify(upcomingEvents)}
+IMPORTANT:
+Analyse ONLY the single upcoming event supplied below.
+Do not combine it with other events from the week.
+Do not produce a weekly or multi-event market outlook.
 
-Your task is to estimate which direction GOLD is more likely
-to move after the upcoming economic news.
+UPCOMING EVENT:
+${JSON.stringify(upcomingEvents[0])}
 
 ANALYSIS RULES:
 
-1. Analyse the economic event type, forecast, previous result
+1. Analyse the specific event type, forecast, previous result
    and likely implications for Federal Reserve policy.
 
 2. Consider whether the forecast suggests stronger or weaker
@@ -76,26 +79,24 @@ ANALYSIS RULES:
    implications according to the specific event.
 
 5. Do not assume every higher forecast is USD-positive.
-   Interpret each indicator in its economic context.
+   Interpret the indicator in its economic context.
 
-6. Do not invent actual results. These events have not happened yet.
+6. Do not invent actual results. The event has not happened yet.
 
 7. Do not claim certainty about the market's reaction.
-   This is a forecast, not knowledge of the future.
 
-8. Compare the possible bullish and bearish Gold scenarios.
+8. Compare possible bullish and bearish Gold scenarios.
 
-9. Issue BUY only when the available evidence favours a rise
+9. Issue BUY only when evidence sufficiently favours a rise
    in XAUUSD.
 
-10. Issue SELL only when the available evidence favours a fall
+10. Issue SELL only when evidence sufficiently favours a fall
     in XAUUSD.
 
 11. If evidence is insufficient or conflicting, set
-    "signalAvailable" to false. Do not invent a BUY or SELL
-    just to produce a signal.
+    "signalAvailable" to false. Never force a signal.
 
-12. Confidence must reflect the actual strength of the evidence.
+12. Confidence must reflect the actual strength of evidence.
     Never inflate confidence.
 
 Return ONLY valid JSON in this exact structure:
@@ -127,6 +128,7 @@ If there is insufficient evidence, return:
 
 Do not include Markdown or text outside the JSON.
 `;
+
 
     const models = [
       "gemini-3.5-flash-lite",
