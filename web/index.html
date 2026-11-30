@@ -289,7 +289,10 @@ if ("serviceWorker" in navigator) {
 <!-- CHARTPULSE APP SCRIPTS -->
 <script src="./app.js"></script>
 <script src="./ai-analysis.js"></script>
-<script src="./news-intelligence.js"></script>
+<script
+  src="./news-intelligence.js"
+  onerror="console.error('ChartPulse: News Intelligence JavaScript failed to load:', this.src);">
+</script>
 
 </body>
 </html>
