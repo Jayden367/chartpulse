@@ -5,16 +5,21 @@
   const root = document.getElementById('news-intelligence-root');
   if (!root) return;
 
-  const API_URL = '/api/news-calendar';
-  const ANALYSIS_API_URL = '/api/analyze-news';
-  const TIME_ZONE = 'Africa/Nairobi';  
 
-  let events = [];
-  let refreshTimer = null;
-  let countdownTimer = null;
-  let loading = false;
+const ANALYSIS_API_URL = '/api/analyze-news';
+const PRE_NEWS_API_URL = '/api/pre-news-signal';
+const TIME_ZONE = 'Africa/Nairobi';
+
+let events = [];
+let refreshTimer = null;
+let countdownTimer = null;
+let loading = false;
 let lastAnalyzedSignature = '';
 let analysisInProgress = false;
+
+let preNewsAnalysisInProgress = false;
+let lastPreNewsSignature = '';
+
 
   const escapeHTML = (value) =>
     String(value ?? '—').replace(/[&<>"']/g, (char) => ({
@@ -160,29 +165,53 @@ let analysisInProgress = false;
     Finding next high-impact USD event...
   </div>
 
-  <div id="ai-gold-direction" class="news-bias">
-    Waiting for economic calendar data...
+  
+<div id="ai-gold-direction" class="news-bias">
+  Waiting for economic calendar data...
+</div>
+
+<button
+  class="news-refresh"
+  id="ai-gold-analyze-button"
+  type="button"
+>
+  ✨ Analyse Gold Direction
+</button>
+
+<!-- PRE-NEWS AI SIGNAL -->
+<div class="news-status">
+  <h3>⚡ PRE-NEWS AI SIGNAL</h3>
+
+  <div id="pre-news-signal-output" class="news-bias">
+    Waiting for upcoming high-impact USD news...
   </div>
 
   <button
     class="news-refresh"
-    id="ai-gold-analyze-button"
+    id="pre-news-signal-button"
     type="button"
   >
-    ✨ Analyse Gold Direction
+    ⚡ Predict Gold BUY / SELL
   </button>
 </div>
+</div>
+
 
       <div class="news-meta">
         Calendar source: ShowMyTrades public economic calendar.
       </div>
     `;
 
-    document.getElementById('news-refresh-button')
-  .addEventListener('click', refresh);
+    const refreshButton = document.getElementById('news-refresh-button');
 
-document.getElementById('ai-gold-analyze-button')
-  .addEventListener('click', () => {
+if (refreshButton) {
+  refreshButton.addEventListener('click', refresh);
+}
+
+const aiGoldButton = document.getElementById('ai-gold-analyze-button');
+
+if (aiGoldButton) {
+  aiGoldButton.addEventListener('click', () => {
     const output = document.getElementById('ai-gold-direction');
 
     if (output) {
@@ -191,9 +220,16 @@ document.getElementById('ai-gold-analyze-button')
 
     analyzeNews(false);
   });
+}
 
-    renderEvents();
-  }
+const preNewsButton = document.getElementById('pre-news-signal-button');
+
+if (preNewsButton) {
+  preNewsButton.addEventListener('click', analyzePreNews);
+}
+
+renderEvents();
+}
 
   function renderEvents() {
     const container = document.getElementById('news-events');
@@ -338,7 +374,83 @@ async function analyzeNews(automatic = false) {
     button.textContent = '✨ Analyse Gold Direction';
   }
 }
+async function analyzePreNews() {
+  const output = document.getElementById('pre-news-signal-output');
+  const button = document.getElementById('pre-news-signal-button');
 
+  if (!output || !button || preNewsAnalysisInProgress) return;
+
+  preNewsAnalysisInProgress = true;
+  button.disabled = true;
+  button.textContent = 'Analysing upcoming news...';
+  output.textContent = 'ChartPulse AI is predicting the possible Gold direction...';
+
+  try {
+    const response = await fetch(PRE_NEWS_API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({ events })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Pre-news prediction failed.');
+    }
+
+    if (!data.signalAvailable) {
+      output.innerHTML = `
+        <strong>NO RELIABLE DIRECTIONAL SIGNAL</strong>
+        <div>${escapeHTML(data.event || 'Upcoming USD news')}</div>
+        <div>Confidence: LOW</div>
+        <div>${escapeHTML(data.reason || '')}</div>
+        <div>${escapeHTML(data.risk || '')}</div>
+      `;
+      return;
+    }
+
+    if (!['BUY', 'SELL'].includes(data.signal)) {
+      throw new Error('Invalid BUY/SELL prediction.');
+    }
+
+    const signalColor = data.signal === 'BUY' ? '#16a34a' : '#dc2626';
+
+    output.innerHTML = `
+      <div style="font-size:26px;font-weight:900;color:${signalColor};">
+        XAUUSD ${escapeHTML(data.signal)}
+      </div>
+
+      <div><strong>PRE-NEWS PREDICTION</strong></div>
+      <div>Upcoming event: ${escapeHTML(data.event)}</div>
+      <div>Confidence: ${escapeHTML(data.confidence)}</div>
+      <div>USD outlook: ${escapeHTML(data.usdOutlook)}</div>
+
+      <div class="news-bias">
+        <strong>WHY THIS DIRECTION?</strong><br>
+        ${escapeHTML(data.reason)}
+      </div>
+
+      <div class="news-bias">
+        <strong>RISK / INVALIDATION</strong><br>
+        ${escapeHTML(data.risk)}
+      </div>
+
+      <div class="news-meta">
+        ${escapeHTML(data.disclaimer)}
+      </div>
+    `;
+
+  } catch (error) {
+    output.textContent = 'Pre-news AI unavailable: ' + error.message;
+  } finally {
+    preNewsAnalysisInProgress = false;
+    button.disabled = false;
+    button.textContent = '⚡ Predict Gold BUY / SELL';
+  }
+}
   async function refresh() {
     if (loading) return;
     loading = true;
