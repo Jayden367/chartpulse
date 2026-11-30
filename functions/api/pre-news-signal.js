@@ -63,47 +63,60 @@ Do not produce a weekly or multi-event market outlook.
 UPCOMING EVENT:
 ${JSON.stringify(upcomingEvents[0])}
 
+
 ANALYSIS RULES:
 
 1. Analyse the specific event type, forecast, previous result
    and likely implications for Federal Reserve policy.
 
-2. Consider whether the forecast suggests stronger or weaker
-   US economic conditions.
+2. Interpret economic indicators using their correct
+   economic thresholds and definitions.
 
-3. Stronger-than-expected economic conditions may support USD
+3. For PMI indicators:
+   - Above 50 means economic expansion.
+   - Below 50 means economic contraction.
+   - A lower reading that remains above 50 means
+     expansion is continuing at a slower pace.
+   - A higher reading above 50 means expansion is
+     accelerating.
+
+4. Compare the forecast with the previous reading,
+   but never confuse a slowdown with a contraction.
+
+5. Stronger-than-expected economic conditions may support USD
    and pressure GOLD. Weaker conditions may weaken USD and
    support GOLD. This relationship is not guaranteed.
 
-4. Consider inflation, employment, growth and monetary policy
+6. Consider inflation, employment, growth and monetary policy
    implications according to the specific event.
 
-5. Do not assume every higher forecast is USD-positive.
+7. Do not assume every higher forecast is USD-positive.
    Interpret the indicator in its economic context.
 
-6. Do not invent actual results. The event has not happened yet.
+8. Do not invent actual results. The event has not happened yet.
 
-7. Do not claim certainty about the market's reaction.
+9. Do not claim certainty about the market's reaction.
 
-8. Compare possible bullish and bearish Gold scenarios.
+10. Compare possible bullish and bearish Gold scenarios.
 
-9. Issue BUY only when evidence sufficiently favours a rise
-   in XAUUSD.
-
-10. Issue SELL only when evidence sufficiently favours a fall
+11. Issue BUY only when evidence sufficiently favours a rise
     in XAUUSD.
 
-11. If evidence is insufficient or conflicting, set
+12. Issue SELL only when evidence sufficiently favours a fall
+    in XAUUSD.
+
+13. If evidence is insufficient or conflicting, set
     "signalAvailable" to false. Never force a signal.
 
-12. Issue BUY or SELL ONLY when confidence is HIGH
+14. Issue BUY or SELL ONLY when confidence is HIGH
     and the evidence strongly supports that direction.
 
-13. If confidence is MEDIUM or LOW, set
+15. If confidence is MEDIUM or LOW, set
     "signalAvailable" to false and "signal" to null.
 
-14. Never lower the HIGH confidence requirement
+16. Never lower the HIGH confidence requirement
     to produce more trading signals.
+
 
 Return ONLY valid JSON in this exact structure:
 
