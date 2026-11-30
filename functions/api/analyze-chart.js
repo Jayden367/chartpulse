@@ -175,9 +175,23 @@ EARLY OPPORTUNITY WATCH:
 {
   "direction": "BUY or SELL",
   "score": 6,
-  "priceZone": "Relevant price zone visible on the chart",
-  "confirmationNeeded": "Specific confirmation still required"
+  "priceZone": "Visible entry price zone",
+  "entry": 0,
+  "stopLoss": 0,
+  "takeProfits": [0, null, null],
+  "trigger": "Specific price action that makes this early entry actionable",
+  "confirmationNeeded": "What further confirmation is needed",
+  "invalidation": "Visible price condition that cancels the setup"
 }
+
+- Entry and stop loss must be defensible from visible chart structure.
+- TP1 must offer at least 1:1.5 risk-to-reward.
+- TP2 and TP3 may be null.
+- BUY stop loss must be below entry and targets above entry.
+- SELL stop loss must be above entry and targets below entry.
+- Clearly label all early levels as provisional, not confirmed.
+- Never invent prices or force an early opportunity.
+- If reliable levels cannot be identified, return earlyOpportunity as null.
 
 6. If BUY and SELL scores are equal, return earlyOpportunity as null.
 
@@ -489,6 +503,106 @@ if (
     early.direction === "BUY" ? buyScore :
     early.direction === "SELL" ? sellScore :
     null;
+
+  const earlyTargets = early.takeProfits;
+
+  const validEarlyPrices =
+    typeof early.entry === "number" &&
+    Number.isFinite(early.entry) &&
+    early.entry > 0 &&
+    typeof early.stopLoss === "number" &&
+    Number.isFinite(early.stopLoss) &&
+    early.stopLoss > 0 &&
+    Array.isArray(earlyTargets) &&
+    earlyTargets.length === 3 &&
+    typeof earlyTargets[0] === "number" &&
+    Number.isFinite(earlyTargets[0]) &&
+    earlyTargets[0] > 0 &&
+    earlyTargets.slice(1).every(price =>
+      price === null ||
+      (
+        typeof price === "number" &&
+        Number.isFinite(price) &&
+        price > 0
+      )
+    );
+
+  const validEarlyDirection =
+    validEarlyPrices &&
+    (
+      early.direction === "BUY"
+        ? early.stopLoss < early.entry &&
+          earlyTargets[0] > early.entry &&
+          earlyTargets.slice(1).every(price =>
+            price === null || price > early.entry
+          )
+        : early.direction === "SELL"
+        ? early.stopLoss > early.entry &&
+          earlyTargets[0] < early.entry &&
+          earlyTargets.slice(1).every(price =>
+            price === null || price < early.entry
+          )
+        : false
+    );
+
+  const orderedEarlyTargets =
+    validEarlyPrices &&
+    earlyTargets
+      .filter(price => price !== null)
+      .every((price, index, list) =>
+        index === 0 ||
+        (
+          early.direction === "BUY"
+            ? price > list[index - 1]
+            : price < list[index - 1]
+        )
+      );
+
+  const earlyRisk = validEarlyPrices
+    ? Math.abs(early.entry - early.stopLoss)
+    : 0;
+
+  const earlyReward = validEarlyPrices
+    ? Math.abs(earlyTargets[0] - early.entry)
+    : 0;
+
+  const earlyRiskReward =
+    earlyRisk > 0 ? earlyReward / earlyRisk : 0;
+
+  const validEarly =
+    matchingScore !== null &&
+    Number.isInteger(early.score) &&
+    early.score >= 6 &&
+    early.score <= 10 &&
+    early.score === matchingScore &&
+    buyScore !== sellScore &&
+    validEarlyPrices &&
+    validEarlyDirection &&
+    orderedEarlyTargets &&
+    earlyRiskReward >= 1.5 &&
+    typeof early.priceZone === "string" &&
+    early.priceZone.trim().length > 0 &&
+    typeof early.trigger === "string" &&
+    early.trigger.trim().length > 0 &&
+    typeof early.confirmationNeeded === "string" &&
+    early.confirmationNeeded.trim().length > 0 &&
+    typeof early.invalidation === "string" &&
+    early.invalidation.trim().length > 0;
+
+  if (validEarly) {
+    earlyOpportunity = {
+      direction: early.direction,
+      score: early.score,
+      priceZone: early.priceZone.trim(),
+      entry: early.entry,
+      stopLoss: early.stopLoss,
+      takeProfits: earlyTargets,
+      trigger: early.trigger.trim(),
+      confirmationNeeded: early.confirmationNeeded.trim(),
+      invalidation: early.invalidation.trim()
+    };
+  }
+}
 
   const validEarly =
     matchingScore !== null &&
