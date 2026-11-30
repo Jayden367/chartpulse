@@ -6,7 +6,8 @@
   if (!root) return;
 
   const API_URL = '/api/news-calendar';
-  const TIME_ZONE = 'Africa/Nairobi';
+  const ANALYSIS_API_URL = '/api/analyze-news';
+  const TIME_ZONE = 'Africa/Nairobi';  
 
   let events = [];
   let refreshTimer = null;
@@ -150,13 +151,21 @@
       </div>
 
       <div class="news-status">
-        <strong>AI GOLD DIRECTION</strong>
-        <div class="news-bias">
-          News direction is not confirmed yet. Chart and actual-versus-forecast
-          analysis must be checked before suggesting a BUY or SELL.
-          Economic news forecasts are probabilities, not guarantees.
-        </div>
-      </div>
+     <div class="news-status">
+  <strong>AI GOLD DIRECTION</strong>
+
+  <div id="ai-gold-direction" class="news-bias">
+    Waiting for economic calendar data...
+  </div>
+
+  <button
+    class="news-refresh"
+    id="ai-gold-analyze-button"
+    type="button"
+  >
+    ✨ Analyse Gold Direction
+  </button>
+</div>   
 
       <div class="news-meta">
         Calendar source: ShowMyTrades public economic calendar.
@@ -164,7 +173,10 @@
     `;
 
     document.getElementById('news-refresh-button')
-      .addEventListener('click', refresh);
+  .addEventListener('click', refresh);
+
+document.getElementById('ai-gold-analyze-button')
+  .addEventListener('click', analyzeNews);
 
     renderEvents();
   }
@@ -208,7 +220,76 @@
       `;
     }).join('');
   }
+async function analyzeNews() {
+  const output = document.getElementById('ai-gold-direction');
+  const button = document.getElementById('ai-gold-analyze-button');
 
+  if (!output || !button) return;
+
+  button.disabled = true;
+  button.textContent = 'Analysing economic news...';
+  output.textContent = 'ChartPulse AI is checking released USD news against forecasts...';
+
+  try {
+    const response = await fetch(ANALYSIS_API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({ events })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'News analysis failed.');
+    }
+
+    const drivers = Array.isArray(data.drivers)
+      ? data.drivers.map(item => `
+          <div class="news-bias">
+            <strong>${escapeHTML(item.event)}</strong><br>
+            Surprise: ${escapeHTML(item.surprise)}<br>
+            Impact: ${escapeHTML(item.impact)}
+          </div>
+        `).join('')
+      : '';
+
+    output.innerHTML = `
+      <div><strong>USD DIRECTION:</strong> ${escapeHTML(data.usdBias)}</div>
+      <div><strong>GOLD DIRECTION:</strong> ${escapeHTML(data.goldBias)}</div>
+      <div><strong>CONFIDENCE:</strong> ${escapeHTML(data.confidence)}</div>
+
+      <div class="news-bias">
+        <strong>AI ANALYSIS</strong><br>
+        ${escapeHTML(data.summary)}
+      </div>
+
+      ${drivers}
+
+      <div class="news-bias">
+        <strong>UPCOMING EVENT RISK</strong><br>
+        ${escapeHTML(data.upcomingRisk || 'Check the economic calendar for upcoming releases.')}
+      </div>
+
+      <div class="news-bias">
+        <strong>CHART CONFIRMATION</strong><br>
+        ${escapeHTML(data.chartConfirmation)}
+      </div>
+
+      <div class="news-meta">
+        ${escapeHTML(data.disclaimer || 'News analysis is not a trade signal.')}
+      </div>
+    `;
+
+  } catch (error) {
+    output.textContent = 'AI analysis unavailable: ' + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = '✨ Analyse Gold Direction';
+  }
+}
   async function refresh() {
     if (loading) return;
     loading = true;
