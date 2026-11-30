@@ -64,7 +64,14 @@ ANALYSIS RULES:
 
 9. Evaluate the potential BUY and SELL setups separately. Select the direction with the strongest confirmed evidence and best risk-to-reward opportunity.
 
-10. Only issue BUY or SELL when the entry, stop loss and all three take-profit levels are supported by visible market structure and meet the minimum 1:1.5 risk-to-reward requirement to TP1.
+10. Only issue BUY or SELL when a valid entry,
+    stop loss and TP1 are supported by visible
+    market structure and TP1 offers at least
+    a 1:1.5 risk-to-reward ratio.
+
+    TP2 and TP3 are optional extended targets.
+    Do not reject an otherwise valid trade setup
+    simply because TP2 or TP3 cannot be identified.
 
 11. Use HIGH confidence only when several strong, independent confirmations agree. Use MEDIUM or LOW when evidence is weaker. Never inflate confidence.
 
@@ -326,7 +333,9 @@ RETURN ONLY VALID JSON using this exact structure:
 
 
 OUTPUT REQUIREMENTS:
-- Use numeric prices for entry, stop loss and all three take-profit targets when a valid trade exists.
+- Use numeric prices for entry, stop loss and TP1 when a valid trade exists.
+- TP2 and TP3 may be numeric prices or null when reliable extended targets cannot be identified.
+- Always return exactly three take-profit positions in the array.
 - For WAIT, use null for entry, stop loss and all three targets.
 - BUY: stop loss below entry; all targets above entry.
 - SELL: stop loss above entry; all targets below entry.
@@ -504,59 +513,84 @@ if (
   }
 }
 
-    const validTargets =
-      Array.isArray(targets) && targets.length === 3;
+   
+const validTargets =
+  Array.isArray(targets) && targets.length === 3;
 
-    const prices = [
-      signal.entry,
-      signal.stopLoss,
-      ...(validTargets ? targets : [])
-    ];
+// TP1 is required. TP2 and TP3 may be null.
+const validPrices =
+  typeof signal.entry === "number" &&
+  Number.isFinite(signal.entry) &&
+  signal.entry > 0 &&
+  typeof signal.stopLoss === "number" &&
+  Number.isFinite(signal.stopLoss) &&
+  signal.stopLoss > 0 &&
+  validTargets &&
+  typeof targets[0] === "number" &&
+  Number.isFinite(targets[0]) &&
+  targets[0] > 0 &&
+  targets.slice(1).every(price =>
+    price === null ||
+    (
+      typeof price === "number" &&
+      Number.isFinite(price) &&
+      price > 0
+    )
+  );
 
-    const validPrices =
-      prices.length === 5 &&
-      prices.every(price =>
-        typeof price === "number" &&
-        Number.isFinite(price) &&
-        price > 0
-      );
+const validDirection =
+  validTargets &&
+  (
+    signal.decision === "BUY"
+      ? signal.stopLoss < signal.entry &&
+        targets[0] > signal.entry &&
+        targets.slice(1).every(price =>
+          price === null || price > signal.entry
+        )
+      : signal.decision === "SELL"
+      ? signal.stopLoss > signal.entry &&
+        targets[0] < signal.entry &&
+        targets.slice(1).every(price =>
+          price === null || price < signal.entry
+        )
+      : false
+  );
 
-    const validDirection =
-      validTargets &&
+const orderedTargets =
+  validTargets &&
+  targets
+    .filter(price => price !== null)
+    .every((price, index, list) =>
+      index === 0 ||
       (
         signal.decision === "BUY"
-          ? signal.stopLoss < signal.entry &&
-            targets[0] > signal.entry &&
-            targets[1] > targets[0] &&
-            targets[2] > targets[1]
-          : signal.decision === "SELL"
-          ? signal.stopLoss > signal.entry &&
-            targets[0] < signal.entry &&
-            targets[1] < targets[0] &&
-            targets[2] < targets[1]
-          : false
-      );
+          ? price > list[index - 1]
+          : price < list[index - 1]
+      )
+    );
 
-    const risk = validPrices
-      ? Math.abs(signal.entry - signal.stopLoss)
-      : 0;
+const risk = validPrices
+  ? Math.abs(signal.entry - signal.stopLoss)
+  : 0;
 
-    const reward = validPrices
-      ? Math.abs(targets[0] - signal.entry)
-      : 0;
+const reward = validPrices
+  ? Math.abs(targets[0] - signal.entry)
+  : 0;
 
-    const riskReward = risk > 0 ? reward / risk : 0;
+const riskReward = risk > 0 ? reward / risk : 0;
 
-    const validRiskReward = riskReward >= 1.5;
+const validRiskReward = riskReward >= 1.5;
+ 
 
     if (signal.decision === "WAIT") {
       signal.entry = null;
       signal.stopLoss = null;
       signal.takeProfits = [null, null, null];
-    } else if (
+        } else if (
       !["BUY", "SELL"].includes(signal.decision) ||
       !validPrices ||
       !validDirection ||
+      !orderedTargets ||
       !validRiskReward
     ) {
       signal.decision = "WAIT";
