@@ -422,7 +422,8 @@ let analysisSeconds = 0;
       result.appendChild(message);
       return;
     }
-    const early = data.earlyOpportunity;
+    
+const early = data.earlyOpportunity;
 
 if (
   early &&
@@ -436,38 +437,58 @@ if (
     "margin:16px 0;border:1px solid #d97706;background:#29200f;color:#fff;";
 
   const heading = document.createElement("h3");
-  heading.textContent = "EARLY OPPORTUNITY WATCH";
-  heading.style.color = "#fbbf24";
-
-  const direction = document.createElement("p");
-  direction.textContent = "Potential direction: " + early.direction;
-
-  const score = document.createElement("p");
-  score.textContent = "Score: " + early.score + "/10";
-
-  const zone = document.createElement("p");
-  zone.textContent = "Price zone: " + early.priceZone;
-
-  const confirmation = document.createElement("p");
-  confirmation.textContent =
-    "Confirmation needed: " + early.confirmationNeeded;
+  heading.textContent = "EARLY " + early.direction + " OPPORTUNITY";
+  heading.style.color =
+    early.direction === "BUY" ? "#4ade80" : "#fb7185";
 
   const warning = document.createElement("p");
   warning.textContent =
-    "Developing setup only — not a confirmed trade.";
+    "PROVISIONAL SETUP — NOT A CONFIRMED TRADE";
   warning.style.color = "#fbbf24";
+  warning.style.fontWeight = "bold";
+
+  const score = document.createElement("p");
+  score.textContent = "Directional score: " + early.score + "/10";
+
+  const zone = document.createElement("p");
+  zone.textContent = "Entry zone: " + early.priceZone;
+
+  const levels = document.createElement("div");
+  levels.className = "cp-grid";
+
+  levels.append(
+    addCard("PROVISIONAL ENTRY", early.entry),
+    addCard("PROVISIONAL STOP LOSS", early.stopLoss),
+    addCard("PROVISIONAL TP1", early.takeProfits?.[0]),
+    addCard("PROVISIONAL TP2", early.takeProfits?.[1]),
+    addCard("PROVISIONAL TP3", early.takeProfits?.[2])
+  );
+
+  const trigger = document.createElement("p");
+  trigger.textContent = "Action trigger: " + early.trigger;
+
+  const confirmation = document.createElement("p");
+  confirmation.textContent =
+    "Further confirmation: " + early.confirmationNeeded;
+
+  const invalidation = document.createElement("p");
+  invalidation.textContent =
+    "Setup invalidation: " + early.invalidation;
 
   watch.append(
     heading,
-    direction,
+    warning,
     score,
     zone,
+    levels,
+    trigger,
     confirmation,
-    warning
+    invalidation
   );
 
   result.appendChild(watch);
 }
+
     const decision = ["BUY", "SELL", "WAIT"].includes(signal.decision)
       ? signal.decision : "WAIT";
 
