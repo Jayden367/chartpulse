@@ -286,14 +286,29 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 
+
 <!-- CHARTPULSE APP SCRIPTS -->
+
+<script>
+window.addEventListener('error', function(event) {
+  if ((event.filename || '').includes('news-intelligence.js')) {
+    const root = document.getElementById('news-intelligence-root');
+    if (root) {
+      root.innerHTML = '<p style="color:#ff6464;">News script error: ' +
+        event.message + '</p>';
+    }
+  }
+});
+</script>
+
 <script src="./app.js"></script>
 <script src="./ai-analysis.js"></script>
 <script
   src="./news-intelligence.js"
-  onerror="console.error('ChartPulse: News Intelligence JavaScript failed to load:', this.src);">
+  onerror="document.getElementById('news-intelligence-root').innerHTML = '<p style=&quot;color:#ff6464&quot;>News Intelligence script failed to load.</p>';">
 </script>
 
 </body>
 </html>
+
 
