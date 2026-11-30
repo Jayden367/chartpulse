@@ -96,15 +96,21 @@ ANALYSIS RULES:
 11. If evidence is insufficient or conflicting, set
     "signalAvailable" to false. Never force a signal.
 
-12. Confidence must reflect the actual strength of evidence.
-    Never inflate confidence.
+12. Issue BUY or SELL ONLY when confidence is HIGH
+    and the evidence strongly supports that direction.
+
+13. If confidence is MEDIUM or LOW, set
+    "signalAvailable" to false and "signal" to null.
+
+14. Never lower the HIGH confidence requirement
+    to produce more trading signals.
 
 Return ONLY valid JSON in this exact structure:
 
 {
   "signalAvailable": true,
   "signal": "BUY or SELL",
-  "confidence": "LOW, MEDIUM, or HIGH",
+  "confidence": "HIGH",
   "event": "Name of the upcoming event",
   "eventTime": "Event timestamp in seconds",
   "usdOutlook": "Expected USD outlook",
@@ -212,9 +218,14 @@ Do not include Markdown or text outside the JSON.
       }, 502);
     }
 
-    if (!analysis.signalAvailable) {
-      analysis.signal = null;
-    }
+    if (
+  !analysis.signalAvailable ||
+  analysis.confidence !== "HIGH"
+) {
+  analysis.signalAvailable = false;
+  analysis.signal = null;
+  analysis.confidence = "LOW";
+}
 
     return reply({
       status: "analysed",
