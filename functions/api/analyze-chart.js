@@ -279,8 +279,15 @@ let earlyOpportunity = null;
    
 
 
+
 const early = parsed.earlyOpportunity;
 const reasoning = String(signal.reasoning || "");
+
+console.log(
+  "CHARTPULSE EARLY OPPORTUNITY:",
+  JSON.stringify(early)
+);
+
 
 const buyMatch = reasoning.match(/BUY score:\s*(\d+)\s*\/\s*10/i);
 const sellMatch = reasoning.match(/SELL score:\s*(\d+)\s*\/\s*10/i);
