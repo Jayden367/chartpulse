@@ -431,11 +431,27 @@ if (
     early.confirmationNeeded.trim().length > 0 &&
     typeof early.invalidation === "string" &&
     early.invalidation.trim().length > 0;
-
-  if (validEarly) {
-    earlyOpportunity = {
+  if (!validEarly) {
+    console.log("CHARTPULSE EARLY REJECTION:", JSON.stringify({
       direction: early.direction,
       score: early.score,
+      matchingScore,
+      buyScore,
+      sellScore,
+      validEarlyPrices,
+      validEarlyDirection,
+      orderedEarlyTargets,
+      earlyRiskReward,
+      hasPriceZone: typeof early.priceZone === "string" && early.priceZone.trim().length > 0,
+      hasTrigger: typeof early.trigger === "string" && early.trigger.trim().length > 0,
+      hasConfirmation: typeof early.confirmationNeeded === "string" && early.confirmationNeeded.trim().length > 0,
+      hasInvalidation: typeof early.invalidation === "string" && early.invalidation.trim().length > 0
+    }));
+  }
+  if (validEarly) {
+    earlyOpportunity = {
+      direction: early?.direction,
+      score: early?.score,
       priceZone: early.priceZone.trim(),
       entry: early.entry,
       stopLoss: early.stopLoss,
