@@ -423,6 +423,34 @@ let analysisSeconds = 0;
       return;
     }
     
+// DISPLAY INDEPENDENT MARKET DIRECTION
+const directionalBias = ["BUY", "SELL", "NEUTRAL"].includes(data.directionalBias)
+  ? data.directionalBias
+  : ["BUY", "SELL", "NEUTRAL"].includes(signal.directionalBias)
+    ? signal.directionalBias
+    : "NEUTRAL";
+
+const biasCard = document.createElement("div");
+biasCard.className = "cp-card";
+
+const biasHeading = document.createElement("div");
+biasHeading.className = "cp-muted";
+biasHeading.textContent = "AI MARKET DIRECTION";
+
+const biasValue = document.createElement("div");
+biasValue.className = "cp-signal";
+biasValue.style.color =
+  directionalBias === "BUY" ? "#4ade80" :
+  directionalBias === "SELL" ? "#fb7185" : "#fbbf24";
+
+biasValue.textContent =
+  directionalBias === "BUY" ? "BULLISH BIAS — BUY" :
+  directionalBias === "SELL" ? "BEARISH BIAS — SELL" :
+  "NEUTRAL — NO CLEAR DIRECTION";
+
+biasCard.append(biasHeading, biasValue);
+result.appendChild(biasCard);
+
 const early = data.earlyOpportunity;
 
 if (
@@ -541,10 +569,15 @@ if (
       `height:100%;width:${confidenceScore}%;background:#fbbf24;border-radius:20px;`;
 
     const meterLabel = document.createElement("p");
-    meterLabel.textContent = `${confidenceText} · ${confidenceScore}%`;
+    meterLabel.textContent = `AI confidence: ${confidenceText}`;
+
+const meterNote = document.createElement("p");
+meterNote.className = "cp-muted";
+meterNote.textContent =
+  "Confidence is an AI assessment, not a verified win probability.";
 
     meterTrack.appendChild(meterFill);
-    meter.append(meterTitle, meterTrack, meterLabel);
+    meter.append(meterTitle, meterTrack, meterLabel, meterNote);
     result.appendChild(meter);
       const card = document.createElement("div");
       card.className = "cp-card";
