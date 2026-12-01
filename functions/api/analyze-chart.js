@@ -44,44 +44,119 @@ Symbol: ${symbol || "Unknown"}
 Timeframe: ${timeframe || "Unknown"}
 
 
+
 ANALYSIS RULES:
 
-1. Analyse the visible chart carefully before making any trading decision.
+1. Analyse the uploaded chart carefully and identify the strongest current market direction before evaluating entry conditions.
 
-2. Identify the overall trend, market structure, momentum, support, resistance, supply and demand zones.
+2. ALWAYS determine the directional bias independently of trade entry confirmation:
+- directionalBias must be BUY when bullish evidence is stronger.
+- directionalBias must be SELL when bearish evidence is stronger.
+- directionalBias must be NEUTRAL only when neither direction has a meaningful advantage.
+- Never use WAIT as the directional bias.
 
-3. Evaluate BUY and SELL opportunities independently on every chart. Never focus on only one direction.
+3. Evaluate BUY and SELL opportunities independently on every chart. Compare both directions using actual visible price action. Never favour one direction automatically.
 
-4. Evaluate both trend-continuation and reversal opportunities.
+4. Identify the overall trend, market structure, momentum, support, resistance, supply and demand zones, liquidity areas and recent price reactions.
 
-5. For BUY setups, look for bullish structure, strong support, liquidity sweeps, bullish rejection, confirmed breakouts or successful retests.
+5. Evaluate both continuation and reversal opportunities. Do not assume that the previous market direction will continue without examining the latest candles and structure.
 
-6. For SELL setups, look for bearish structure, strong resistance, liquidity sweeps, bearish rejection, confirmed breakdowns or successful retests.
+6. BUY opportunity detection:
+- Identify bullish trends, higher highs and higher lows.
+- Identify support reactions, bullish rejection and liquidity sweeps.
+- Detect developing bullish structural shifts.
+- Detect resistance breakouts, candle closes above resistance and successful retests.
+- Recognise bullish continuation after shallow pullbacks.
+- Identify early BUY opportunities before every confirmation is complete, when sufficient evidence exists.
 
-7. Prioritize entries near defensible price levels. Avoid chasing candles after an extended move.
+7. SELL opportunity detection:
+- Identify bearish trends, lower highs and lower lows.
+- Identify resistance reactions, bearish rejection and liquidity sweeps.
+- Detect developing bearish structural shifts.
+- Detect support breakdowns, candle closes below support and successful retests.
+- Recognise bearish continuation after shallow upward pullbacks.
+- Identify early SELL opportunities before every confirmation is complete, when sufficient evidence exists.
 
-8. Require meaningful confirmation from price action. Prefer multiple independent pieces of evidence rather than relying on a single indicator or candle.
+8. PRIORITISE EARLY OPPORTUNITIES:
+- Do not wait for every possible confirmation when the visible evidence already supports a developing directional opportunity.
+- Recognise developing breakouts, breakdowns, pullbacks, retests and momentum continuation.
+- Do not automatically reject a setup because price has already moved several candles in one direction.
+- Assess whether a reasonable entry is still available.
+- Never chase an extended move when the remaining reward is insufficient.
 
-9. Evaluate the potential BUY and SELL setups separately. Select the direction with the strongest confirmed evidence and best risk-to-reward opportunity.
+9. DIRECTIONAL SCORING:
+- Calculate BUY and SELL scores independently out of 10 using the existing five scoring criteria.
+- A directional score of 7/10 or higher represents a strong directional opportunity when supported by visible evidence.
+- A score of 6/10 may qualify as an early opportunity when the evidence and risk levels justify it.
+- Never manipulate scores to reach 7/10.
+- Never invent evidence or award points without visible justification.
+- The score must match the five individual scoring criteria exactly.
 
-10. Only issue BUY or SELL when a valid entry,
-    stop loss and TP1 are supported by visible
-    market structure and TP1 offers at least
-    a 1:1.5 risk-to-reward ratio.
+10. CONFIRMED TRADE REQUIREMENTS:
+A confirmed BUY or SELL requires:
+- A defensible numeric entry.
+- A logical numeric stop loss.
+- A numeric TP1 supported by visible chart structure.
+- At least 1:1.5 risk-to-reward.
+- Correct price direction for entry, stop loss and target.
+- Sufficient price-action evidence to justify the trade.
 
-    TP2 and TP3 are optional extended targets.
-    Do not reject an otherwise valid trade setup
-    simply because TP2 or TP3 cannot be identified.
+TP2 and TP3 are optional. Do not reject an otherwise valid trade because extended targets cannot be established.
 
-11. Use HIGH confidence only when several strong, independent confirmations agree. Use MEDIUM or LOW when evidence is weaker. Never inflate confidence.
+11. EARLY OPPORTUNITY REQUIREMENTS:
+When a developing opportunity has a directional score of at least 6/10:
+- Return an earlyOpportunity object when the final confirmed trade decision is WAIT.
+- Select the stronger direction.
+- Provide a provisional entry, stop loss and TP1 only when defensible from visible chart structure.
+- Require at least 1:1.5 risk-to-reward for provisional levels.
+- Explain the exact trigger needed to make the setup actionable.
+- Explain the remaining confirmation needed.
+- Explain what invalidates the setup.
+- Clearly distinguish an early opportunity from a confirmed trade.
+- If reliable provisional levels cannot be established, return earlyOpportunity as null while still reporting directionalBias.
 
-12. Choose WAIT when neither direction has a sufficiently confirmed setup, the chart is unreadable, or risk management requirements cannot be satisfied. When a developing setup exists, explain whether it is an early BUY opportunity or an early SELL opportunity, its score, the important price zone, and the exact confirmation still needed. Never invent entry, stop loss or take-profit prices for an unconfirmed setup.
+12. SEPARATE DIRECTION FROM EXECUTION:
+- directionalBias communicates the strongest market direction.
+- signal.decision communicates whether a confirmed trade entry is currently valid.
+- If bullish evidence is stronger but entry conditions are incomplete, directionalBias must be BUY.
+- If bearish evidence is stronger but entry conditions are incomplete, directionalBias must be SELL.
+- If neither direction has an advantage, directionalBias must be NEUTRAL.
+- Do not change a strong directional bias to NEUTRAL simply because entry confirmation is missing.
+- Do not label an unconfirmed entry as a confirmed BUY or SELL trade.
 
-13. Whenever choosing WAIT, explain the exact missing confirmation for BOTH BUY and SELL, the important price levels, and what price action would validate either direction.
+13. SIGNAL SELECTION:
+- If a valid confirmed BUY exists, return BUY.
+- If a valid confirmed SELL exists, return SELL.
+- If neither confirmed trade is valid but an early opportunity qualifies, return WAIT with the appropriate directionalBias and earlyOpportunity.
+- If neither direction has sufficient evidence, return WAIT and directionalBias NEUTRAL.
+- Never manufacture a trade to avoid WAIT.
 
-14. Never invent prices, confirmations, indicators or market information that cannot be established from the chart.
+14. CONFIDENCE:
+- HIGH: Multiple strong and independent confirmations support the direction.
+- MEDIUM: Evidence supports the direction but some confirmation is incomplete.
+- LOW: Evidence is weak, mixed or unreliable.
+- Confidence must reflect actual chart evidence, not the desire to produce more signals.
 
-15. Never force a trade just to avoid returning WAIT. Protecting capital is more important than generating frequent signals.
+15. RISK AND ACCURACY:
+- Protect capital before increasing signal frequency.
+- Never invent prices, indicators, candle closes or market information.
+- Never present an early opportunity as a confirmed trade.
+- Never promise an 80% win rate.
+- The 80% accuracy objective must be measured using recorded trading results and a meaningful sample of completed trades.
+- Prefer fewer high-quality opportunities over frequent unreliable entries.
+
+16. FINAL REQUIREMENT:
+Every analysis must clearly communicate:
+- Strongest market direction: BUY, SELL or NEUTRAL.
+- BUY score out of 10.
+- SELL score out of 10.
+- Whether a confirmed entry is available.
+- Whether an early opportunity exists.
+- The relevant entry, stop loss and target levels when technically defensible.
+- The exact reason an entry is not yet safe when confirmation is missing.
+
+Never hide a meaningful directional opportunity simply because the confirmed entry conditions have not yet formed.
+
 DEEP MARKET STRUCTURE ANALYSIS:
 
 1. Identify whether the market is trending bullish, trending bearish, ranging, or transitioning.
@@ -329,7 +404,8 @@ RETURN ONLY VALID JSON using this exact structure:
 {
   "analysis": "Detailed explanation of trend, structure and price action",
   "signal": {
-    "decision": "BUY, SELL, or WAIT",
+   "decision": "BUY, SELL, or WAIT",
+"directionalBias": "BUY, SELL, or NEUTRAL",
     "entry": null,
     "stopLoss": null,
     "takeProfits": [null, null, null],
@@ -433,14 +509,23 @@ if (!response) {
       return reply({ error: "Gemini returned no analysis." }, 502);
     }
 
-    const parsed = JSON.parse(text);
-    const signal = parsed.signal;
+ 
+const parsed = JSON.parse(text);
+const signal = parsed.signal;
 
-    if (!signal) {
-      return reply({ error: "Invalid analysis response." }, 502);
-    }
-   const targets = signal.takeProfits;
-    let earlyOpportunity = null;
+if (!signal) {
+  return reply({ error: "Invalid analysis response." }, 502);
+}
+
+const directionalBias = ["BUY", "SELL", "NEUTRAL"].includes(signal.directionalBias)
+  ? signal.directionalBias
+  : "NEUTRAL";
+
+signal.directionalBias = directionalBias;
+
+const targets = signal.takeProfits;
+let earlyOpportunity = null;
+   
 
 
 const early = parsed.earlyOpportunity;
@@ -697,6 +782,7 @@ const validRiskReward = riskReward >= 1.5;
     return reply({
   analysis: parsed.analysis || "Chart analysis completed.",
   signal,
+  directionalBias,
   earlyOpportunity,
   disclaimer: "Screenshot-based AI interpretation. Not financial advice."
 });
