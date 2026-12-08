@@ -18,7 +18,24 @@ let analysisInProgress = false;
 
 let preNewsAnalysisInProgress = false;
 let lastPreNewsSignature = '';
+async function getAuthHeaders() {
+  const client = window.chartPulseSupabase;
 
+  if (!client) {
+    throw new Error('Authentication is not ready. Please refresh the page.');
+  }
+
+  const { data, error } = await client.auth.getSession();
+  const session = data?.session;
+
+  if (error || !session?.access_token) {
+    throw new Error('Please sign in again to use ChartPulse.');
+  }
+
+  return {
+    Authorization: `Bearer ${session.access_token}`
+  };
+}
 
   const escapeHTML = (value) =>
     String(value ?? '—').replace(/[&<>"']/g, (char) => ({
@@ -309,14 +326,15 @@ async function analyzeNews(automatic = false) {
   output.textContent = 'ChartPulse AI is checking released USD news against forecasts...';
 
   try {
-    const response = await fetch(ANALYSIS_API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({ events })
-    });
+   const response = await fetch(ANALYSIS_API_URL, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
+    ...(await getAuthHeaders())
+  },
+  body: JSON.stringify({ events })
+});       
 
     const data = await response.json();
 
@@ -388,9 +406,10 @@ async function analyzePreNews() {
     const response = await fetch(PRE_NEWS_API_URL, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
+  'Content-Type': 'application/json',
+  'Accept': 'application/json',
+  ...(await getAuthHeaders())
+},
       body: JSON.stringify({ events })
     });
 
@@ -462,12 +481,15 @@ async function analyzePreNews() {
 
     try {
       const response = await fetch(API_URL, {
-        method: 'GET',
-        cache: 'no-store',
-        headers: { 'Accept': 'application/json' }
-      });
+  method: 'GET',
+  cache: 'no-store',
+  headers: {
+    'Accept': 'application/json',
+    ...(await getAuthHeaders())
+  }
+});
 
-      if (!response.ok) {
+if (!response.ok) {
         throw new Error(`Calendar request failed (${response.status})`);
       }
 
