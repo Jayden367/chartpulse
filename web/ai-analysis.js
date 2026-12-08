@@ -689,15 +689,25 @@ analysisTimer = setInterval(() => {
     const timeframe = $("cp-timeframe").value;
 
     try {
-      const response = await fetch("/api/analyze-chart", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({
-          imageDataUrl,
-          symbol,
-          timeframe
-        })
-      });
+     const { data: { session }, error: sessionError } =
+  await window.chartPulseSupabase.auth.getSession();
+
+if (sessionError || !session) {
+  throw new Error("Please sign in before analysing a chart.");
+}
+
+const response = await fetch("/api/analyze-chart", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "Authorization": `Bearer ${session.access_token}`
+  },
+  body: JSON.stringify({
+    imageDataUrl,
+    symbol,
+    timeframe
+  })
+});
 
       const responseText = await response.text();
 let data;
