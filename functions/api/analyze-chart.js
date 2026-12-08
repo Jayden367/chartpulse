@@ -6,7 +6,35 @@ export async function onRequestPost({ request, env }) {
       headers: { "Content-Type": "application/json" }
     });
 
-  try {
+   try {
+    const authorization = request.headers.get("Authorization") || "";
+    const accessToken = authorization.startsWith("Bearer ")
+      ? authorization.slice(7)
+      : "";
+
+    if (!accessToken) {
+      return reply({ error: "Please sign in to use ChartPulse." }, 401);
+    }
+
+    if (!env.SUPABASE_URL || !env.SUPABASE_PUBLISHABLE_KEY) {
+      return reply({ error: "Supabase authentication is not configured." }, 500);
+    }
+
+    const authResponse = await fetch(
+      `${env.SUPABASE_URL}/auth/v1/user`,
+      {
+        method: "GET",
+        headers: {
+          "apikey": env.SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": `Bearer ${accessToken}`
+        }
+      }
+    );
+
+    if (!authResponse.ok) {
+      return reply({ error: "Your session is invalid or expired. Please sign in again." }, 401);
+    }
+
     if (!env.GEMINI_API_KEY) {
       return reply({ error: "Gemini API key is missing." }, 500);
     }
