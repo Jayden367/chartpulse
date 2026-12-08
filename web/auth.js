@@ -1,6 +1,6 @@
 
 const SUPABASE_URL = "https://zaugzicxdtmpiosestki.supabase.co";
-const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+const SUPABASE_KEY = "sb_publishable_UYAn7JQMrFzEfqsXlncbOw_1ZC_0MRY";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
