@@ -86,9 +86,10 @@ export async function onRequestGet({ request, env }) {
       events
     });
 
-  } catch (error) {
+      } catch (error) {
+    console.error("News calendar error:", error);
+
     return reply({
       error: 'Could not load the economic calendar.'
     }, 500);
   }
-}
