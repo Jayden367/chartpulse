@@ -163,7 +163,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     SUPABASE_URL,
     SUPABASE_KEY
   );
-
+window.chartPulseSupabase = supabaseClient;
   toggle.addEventListener("click", () => {
     isSignUp = !isSignUp;
 
